@@ -42,6 +42,8 @@ The two servos sit side by side in one printed bracket. Pivots are M3 bolts with
 | V1 first leg | [V1_leg.stl](CAD/export/V1_leg.stl) | [V1_leg.step](CAD/export/V1_leg.step) |
 
 Exported with [`tools/export_cad.py`](tools/export_cad.py) through the SOLIDWORKS API.
+The SOLIDWORKS files open on their own after cloning: every referenced part is inside `CAD/`
+(screws and nuts come from the standard SOLIDWORKS Toolbox).
 
 ## Electronics
 
@@ -78,7 +80,9 @@ bring-up checklist: [LESSONS_FROM_PAST_PROJECTS.md](docs/LESSONS_FROM_PAST_PROJE
 ## Repository layout
 
 ```
-CAD/                       SOLIDWORKS models: V1 (first leg), V2, V3 (current); export/ = STEP + STL
+CAD/                       SOLIDWORKS models: V1 (first leg), V2, V3 (current)
+  library/                 shared purchased-part models (MG90S servo, insert)
+  export/                  STEP + STL of every version
 docs/                      schematic, design notes, upstream study, images
 tools/                     Python scripts: CAD export, STEP analysis, schematic drawing
 reference/YouCanBuildDog/  upstream project (git submodule, MIT)

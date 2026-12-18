@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "CAD" / "export"
 
 JOBS = {  # output name -> source assembly
-    "V1_leg": ROOT / "leg.SLDASM",
+    "V1_leg": ROOT / "CAD/V1/leg.SLDASM",
     "V2_Assem1": ROOT / "CAD/V2/Assem1.SLDASM",
     "V2_Assem2": ROOT / "CAD/V2/Assem2.SLDASM",
     "V3_leg": ROOT / "CAD/V3/ASSEMBLY leg.SLDASM",
