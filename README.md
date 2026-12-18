@@ -23,6 +23,10 @@ I studied that design in depth ([notes](docs/REFERENCE_YouCanBuildDog.md)) and t
 
 ## Leg mechanism
 
+<img src="docs/images/leg_v3_photo.png" alt="First printed and assembled V3 leg" width="320">
+
+*The first V3 leg, printed and assembled.*
+
 | Part | Role |
 |---|---|
 | Servo A + upper crank (yellow) | Drives the red triangle link through a short coupler |
