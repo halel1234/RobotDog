@@ -61,6 +61,8 @@ At the end of each session, write **"סגור יום"**. Claude then:
 - A new version gets a new folder (`CAD/V4/`); old versions are never deleted.
 - **Renaming an assembly breaks in-context references** in its virtual parts (they remember the
   assembly name). Name assemblies correctly when they are created, or break/lock references first.
+- Mirror one leg only (Mirror Components → opposite hand), then pattern it: one mirrored file
+  (`MirrorV3_leg`, name kept as SOLIDWORKS made it). Mirrored parts do not inherit colours.
 - Every printed part gets material **PLA** (in `Custom Materials`), so mass properties are real.
 
 ## 6. Tests before building

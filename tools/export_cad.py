@@ -1,6 +1,6 @@
 """Export each CAD version's assemblies to STEP and STL through the running SOLIDWORKS (COM API).
 
-Usage: python tools/export_cad.py            (SOLIDWORKS must be open)
+Usage: python tools/export_cad.py [NAME ...]   (SOLIDWORKS must be open; no names = all jobs)
 Output: CAD/export/<name>.step and <name>.stl (one STL per assembly, binary, mm).
 Docs that were already open stay open; docs this script opens are closed again.
 """
@@ -41,14 +41,24 @@ def step_to_stl(step: Path, stl: Path) -> bool:
 
 
 def main() -> int:
-    sw = win32.GetActiveObject("SldWorks.Application")
+    # GetActiveObject is unreliable with SOLIDWORKS; Dispatch attaches to the running instance,
+    # or starts a hidden one. A hidden instance is always closed at the end, so it never keeps
+    # the files locked (a lock makes the user's SOLIDWORKS open them read-only).
+    import subprocess
+    started = "SLDWORKS.exe" not in subprocess.run(["tasklist"], capture_output=True, text=True).stdout
+    sw = win32.Dispatch("SldWorks.Application")
+    if started:
+        sw.Visible = False
     OUT.mkdir(parents=True, exist_ok=True)
     old = {k: sw.GetUserPreferenceToggle(k) for k in (SW_STL_ONE_FILE, SW_STL_BINARY)}
     sw.SetUserPreferenceToggle(SW_STL_ONE_FILE, True)
     sw.SetUserPreferenceToggle(SW_STL_BINARY, True)
     failed = 0
     try:
+        wanted = sys.argv[1:] or list(JOBS)
         for name, src in JOBS.items():
+            if name not in wanted:
+                continue
             if not src.exists():
                 print(f"SKIP {name}: {src} not found"); failed += 1; continue
             was_open = sw.GetOpenDocumentByName(str(src)) is not None
@@ -73,6 +83,8 @@ def main() -> int:
     finally:
         for k, v in old.items():
             sw.SetUserPreferenceToggle(k, v)
+        if started:
+            sw.ExitApp()
     return 1 if failed else 0
 
 
