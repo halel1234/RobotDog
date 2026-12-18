@@ -65,7 +65,7 @@ Full list with specs, prices and an order tracker: [`RobotDog_Electronics.xlsx`]
 
 ## Key design decisions
 
-All decisions with options and reasons: [docs/decisions.md](docs/decisions.md).
+All decisions with options and reasons: [docs/decisions.md](docs/decisions.md). How the work is run: [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
 | Decision | Reason |
 |---|---|

@@ -23,6 +23,8 @@ presentable. Plan: `docs/PORTFOLIO_PLAN.md`.
 - `docs/RobotDog_Schematic.pdf` (made by `tools/schematic.py`): the wiring. Change the script, not the PDF.
 
 ## Read first
+- **`docs/WORKFLOW.md`: the agreed working method** (decide → record → update source → commit).
+  When the user writes **"סגור יום"**, run its session-close checklist.
 - `docs/LESSONS_FROM_PAST_PROJECTS.md`: what went wrong in Inverted Pendulum and Eternal Pose, turned
   into a bring-up checklist for this robot. Read it before planning hardware, firmware or tests.
 - `docs/REFERENCE_YouCanBuildDog.md`: a technical study of the upstream project (mechanism, CAD
