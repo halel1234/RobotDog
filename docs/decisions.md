@@ -138,3 +138,12 @@ Each entry: what was decided, the options, and why. Newest last.
   that used in-context relations can be re-defined with plain dimensions.
 - **Also:** material PLA (1.24 g/cm³) added to SOLIDWORKS `Custom Materials` and set on every
   printed V3 part. CAD mass: printed parts ≈ 145 g at 100 % infill; one leg ≈ 38 g.
+
+## D17 — One mirrored leg file; robot body fixed
+**Date:** 2026-12-18
+
+- **Decision:** mirror one leg only (`MirrorV3_leg`, opposite hand) and pattern it, instead of the two
+  identical mirror assemblies made before (`V3_leg_mirror_a/_b`, removed; still in git history).
+  The mirrored leg stays linked to `V3_leg`. The body is the fixed component of `V3_robot`.
+- **Why:** one file per leg design means a change is made once; a fixed body gives the assembly a
+  stable origin while the legs stay free to move with their references.

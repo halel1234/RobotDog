@@ -46,7 +46,10 @@ RobotDog/
 ```
 Create `firmware/` when the code starts. **Never move or rename SOLIDWORKS files from outside
 SOLIDWORKS** (breaks assembly references); use Pack and Go, with SOLIDWORKS closed. `~$*` files
-are SOLIDWORKS lock files of open documents: leave them. **Keep every CAD version** (V1, V2, V3,
+are SOLIDWORKS lock files of open documents: leave them.
+SOLIDWORKS automation: work in the user's running instance when it is open; if you start a hidden one,
+always `ExitApp` at the end (a leftover instance makes the user's files open read-only). Never rename
+an assembly that has virtual parts: their in-context references break. **Keep every CAD version** (V1, V2, V3,
 tests): never delete or bin them (the user's choice, 2026-12-13).
 
 ## Our design decisions
