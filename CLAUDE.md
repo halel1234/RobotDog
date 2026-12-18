@@ -35,8 +35,8 @@ presentable. Plan: `docs/PORTFOLIO_PLAN.md`.
 RobotDog/
 ├── CLAUDE.md                     this file
 ├── RobotDog_Electronics.xlsx     BOM + order screen
-├── leg.SLDASM                    CAD V1 (first leg), still in the root
-├── CAD/                          the user's SOLIDWORKS models (V2, V3 = current 2-servo leg)
+├── leg.SLDASM                    CAD V1 original (a self-contained copy is in CAD/V1)
+├── CAD/                          SOLIDWORKS models V1, V2, V3 (current); export/ = STEP + STL
 ├── docs/                         plan, lessons, reference study, schematic PDF, images/
 ├── reference/YouCanBuildDog/     upstream repo (read-only)
 └── tools/                        STEP analysis scripts + schematic.py

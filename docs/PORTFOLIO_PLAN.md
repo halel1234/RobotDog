@@ -28,7 +28,7 @@ built, which engineering decisions were made and why, and be able to open the fi
        challenges, credit to James Bruton (MIT).
 - [x] 4. Add `docs/decisions.md`: one entry per decision with its reason (e.g. 5 V vs 6 V).
 - [x] 5. Export each CAD version to STEP + STL next to the SOLIDWORKS files.
-- [ ] 6. Gather CAD V1 into `CAD/V1` with Pack and Go (SOLIDWORKS closed).
+- [x] 6. CAD V1 copied into `CAD/V1` with references repointed through the SOLIDWORKS API — 2026-12-18. Originals in the root and `CAD/` still in place.
 
 ## Open questions (the user's)
 - Where will the project be shown (GitHub, LinkedIn, CV)? This sets public/private and language.
