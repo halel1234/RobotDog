@@ -94,3 +94,19 @@ Each entry: what was decided, the options, and why. Newest last.
 
 - **Decision:** V1, V2, V3 and test models stay in the repository.
 - **Why:** they document how the leg design evolved.
+
+## D12 — Working method and CAD naming
+**Date:** 2026-12-18
+
+- **Decision:** decide → record here → update the source of truth → commit (see [WORKFLOW.md](WORKFLOW.md)).
+  CAD files follow `V<version>_<assembly>_<part>`; V3 was renamed to match.
+- **Why:** decisions kept changing faster than the documents (servo count, regulator, connector,
+  board), which left the BOM and notes stale and almost led to ordering an undersized regulator.
+
+## D13 — Self-contained CAD, public repository
+**Date:** 2026-12-18
+
+- **Decision:** purchased-part models (MG90S, mirrored MG90S, insert) copied into `CAD/library/`
+  and every assembly repointed to them; STEP/STL exports for each version; repository made public.
+- **Why:** anyone who clones the repo can open every assembly, or view the models in the browser
+  without SOLIDWORKS.
