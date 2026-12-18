@@ -31,6 +31,14 @@ At the end of each session, write **"סגור יום"**. Claude then:
 2. Commits with a clear message and pushes to GitHub.
 3. Writes the next step at the top of the roadmap in the README.
 
+## 3a. Working from the phone (computer off)
+
+- Phone: Claude app → **Code** → repository `halel1234/RobotDog`. That session runs in the cloud
+  and saves its changes to GitHub, not to OneDrive.
+- Back at the computer, start with **"תמשוך מ-GitHub"**: Claude pulls those changes into the
+  OneDrive folder before any other work.
+- SOLIDWORKS and the local Excel file are computer-only. From the phone, record decisions and edit docs.
+
 ## 4. Excel edits
 
 - Change only the blue input cells and the status dropdown in "מסך הזמנות".

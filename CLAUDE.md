@@ -25,6 +25,7 @@ presentable. Plan: `docs/PORTFOLIO_PLAN.md`.
 ## Read first
 - **`docs/WORKFLOW.md`: the agreed working method** (decide → record → update source → commit).
   When the user writes **"סגור יום"**, run its session-close checklist.
+  When the user writes **"תמשוך מ-GitHub"**, run `git pull` before any other work (phone sessions push to GitHub).
 - `docs/LESSONS_FROM_PAST_PROJECTS.md`: what went wrong in Inverted Pendulum and Eternal Pose, turned
   into a bring-up checklist for this robot. Read it before planning hardware, firmware or tests.
 - `docs/REFERENCE_YouCanBuildDog.md`: a technical study of the upstream project (mechanism, CAD
