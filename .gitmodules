@@ -1,0 +1,3 @@
+[submodule "reference/YouCanBuildDog"]
+	path = reference/YouCanBuildDog
+	url = https://github.com/XRobots/YouCanBuildDog.git

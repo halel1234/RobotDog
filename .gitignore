@@ -1,0 +1,15 @@
+# SOLIDWORKS lock / temp files
+~$*
+*.bak
+*.swp~
+
+# Office lock files
+.~lock.*
+
+# Python
+__pycache__/
+*.pyc
+
+# Windows / OneDrive
+desktop.ini
+Thumbs.db
