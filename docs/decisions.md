@@ -1,0 +1,96 @@
+# Decision log
+
+Each entry: what was decided, the options, and why. Newest last.
+
+---
+
+## D1 — Start from You Can Build Dog, small 9g version
+**Date:** 2026-10-14
+
+- **Options:** large version (MG996R-class servos) / small 9g version.
+- **Decision:** small 9g version.
+- **Why:** cheaper, lighter, faster to print and iterate; every part fits the Bambu X2D.
+
+## D2 — ESP32 instead of Arduino Uno
+**Date:** 2026-10-14
+
+- **Options:** Arduino Uno (as upstream) / ESP32 DevKit V1.
+- **Decision:** ESP32.
+- **Why:** built-in Wi-Fi and Bluetooth for phone control, 16 PWM channels, same price.
+- **Consequences:** 3.3 V logic; must avoid boot-strapping pins; ADC2 is unusable while Wi-Fi runs.
+
+## D3 — Phone-only control, no buttons or LEDs on the robot
+**Date:** 2026-10-14
+
+- **Why:** fewer parts and wires on a small body; the phone already has a screen and inputs.
+- **Open:** control is planned as a web page served by the ESP32, so nothing needs installing.
+
+## D4 — Keep parts proven in the upstream video
+**Date:** 2026-10-14
+
+- **Decision:** use the parts seen working in the upstream build (MG90S, 2S LiPo, a 6 A-class BEC),
+  and add only what a change requires.
+- **Why:** removes risk from part choice so the effort goes into the mechanism and firmware.
+
+## D5 — Battery voltage sensing with a 4 × 10 kΩ divider
+**Date:** 2026-10-14
+
+- **Options:** 20k/10k (Vbat/3) / 30k/10k (Vbat/4).
+- **Decision:** 30k/10k, made from four 10 kΩ resistors already on hand (3 in series + 1).
+- **Why:** with Vbat/3 a full pack (8.4 V) gives 2.8 V, above the ESP32 ADC's linear range
+  (0.15–2.45 V). Vbat/4 gives 2.1 V. Sensing on GPIO34 (ADC1), wired after the power switch so the
+  divider does not drain the battery when off.
+
+## D6 — Own 2-servo parallelogram leg (CAD V3), no slider or rotation
+**Date:** 2026-12
+
+- **Options:** upstream concept (1 lift servo per leg + body slider + body rotation, 6 servos) /
+  2 servos per leg (8 servos).
+- **Decision:** 2 servos per leg, parallelogram linkage.
+- **Why:** each foot gets two degrees of freedom on its own, which allows normal quadruped gaits and
+  a simpler, stiffer body with no sliding stage.
+- **Consequences:** 8 servos instead of 6, so more current (~5.6 A stall peak) and shorter run time;
+  the regulator choice had to be revisited (D8).
+
+## D7 — Battery: 2S 1500 mAh 50C with XT60
+**Date:** 2026-12-10
+
+- **Options:** 2S 1350 mAh 20C (upstream) / 2S 1500 mAh 50C / 3S 2200 mAh.
+- **Decision:** 2S 1500 mAh 50C, XT60.
+- **Why:** same voltage as upstream, ~10 % more capacity, similar weight.
+  3S was rejected: 12.6 V full would push the divider output to 3.15 V, and the pack is about
+  twice as heavy for 9g servos.
+
+## D8 — Regulator: UBEC 7 A at 5 V instead of a 6 V / 6 A SBEC
+**Date:** 2026-12-10
+
+- **Options checked:** several 3 A UBECs (rejected: 8 servos need more), Hobbywing 5 A (6 V),
+  generic UBEC 7 A (5 V only).
+- **Decision:** UBEC 7 A, 5 V.
+- **Why:** current headroom over the ~5.6 A peak. At 5 V the MG90S loses ~20 % torque, but the
+  output stays steady down to an empty pack (a 6 V output sags once the 2S pack drops below ~7 V),
+  and 5 V is exactly what the ESP32 VIN expects.
+- **Risk:** unbranded unit with no reverse-polarity protection; the keyed XT60 covers polarity,
+  and the real current limit will be measured at bring-up.
+
+## D9 — Servo pin map
+**Date:** 2026-12-11
+
+- **Decision:** GPIO16, 17, 18, 19, 21, 22, 23, 25 for FL-A, FL-B, FR-A, FR-B, RL-A, RL-B, RR-A, RR-B.
+- **Why:** avoids boot-strapping pins (0, 2, 5, 12, 15; GPIO12 once broke flashing in an earlier
+  project) and pins that output pulses at boot (1, 3, 14), so servos don't jump on power-up.
+
+## D10 — Breadboard first, then a printed copper-tape board
+**Date:** 2026-12-18
+
+- **Options:** ElectroCookie perfboard (upstream) / breadboard, then own board.
+- **Decision:** breadboard for bring-up; final board is a 3D-printed base with double-layer copper
+  tape traces and soldered pin headers (technique proven in an earlier test).
+- **Why:** shows a custom board design, fits the body exactly, and uses parts on hand.
+- **Watch:** power traces carry up to ~6 A, so they are kept wide.
+
+## D11 — Keep every CAD version
+**Date:** 2026-12-13
+
+- **Decision:** V1, V2, V3 and test models stay in the repository.
+- **Why:** they document how the leg design evolved.

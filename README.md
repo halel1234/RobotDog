@@ -52,6 +52,8 @@ Full list with specs, prices and an order tracker: [`RobotDog_Electronics.xlsx`]
 
 ## Key design decisions
 
+All decisions with options and reasons: [docs/decisions.md](docs/decisions.md).
+
 | Decision | Reason |
 |---|---|
 | 5 V servo rail instead of 6 V | ~20 % less torque, but the output stays steady down to an empty battery and the 7 A regulator fits the 8-servo peak |
