@@ -117,3 +117,14 @@ Each entry: what was decided, the options, and why. Newest last.
 - **Result:** the first V3 leg was printed and assembled with no changes to the CAD.
 - **Why it worked first time:** V3 applies what V1 and V2 showed about what works and what does not.
 - **Next:** print the other three legs from the same files (two use the mirrored assemblies).
+
+## D15 — Lessons from V1 and V2 that shaped V3
+**Date:** 2026-12-18 (recorded; the versions were built earlier)
+
+- **V1:** one lift servo per leg, simple four-bar from the reference. Tight pivot bolts locked the
+  joints; servo travel not fully used; unstructured CAD.
+- **V2:** one lift servo, lift along a vertical axis. Structured CAD; added a spacer sleeve
+  (`V3_leg_bushing`, was `Part1`) slightly longer than the parts on the pivot, so the bolt clamps
+  the sleeve and the parts turn freely. Too complex: jamming, hard assembly.
+- **Decision for V3:** a simpler mechanism with fewer parts, and two servos per leg so the body
+  needs no slider or rotation stage.

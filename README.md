@@ -49,6 +49,17 @@ Exported with [`tools/export_cad.py`](tools/export_cad.py) through the SOLIDWORK
 The SOLIDWORKS files open on their own after cloning: every referenced part is inside `CAD/`
 (screws and nuts come from the standard SOLIDWORKS Toolbox).
 
+## Design evolution: V1 → V2 → V3
+
+| | V1 | V2 | V3 (current) |
+|---|---|---|---|
+| **Concept** | One servo per leg (lift only); the body moves the legs forward/back. Simple four-bar copied from the reference | One servo per leg (lift only), lifting along an axis vertical to the floor; the body still moves the legs | Two servos per leg, parallelogram linkage: the leg itself moves up/down **and** forward/back |
+| **What went wrong** | Tightening the pivot bolts locked the joints. The servo's full travel was not used. Unstructured CAD | Too complex for what it had to do: joints jammed and assembly was hard | Assembled first time with no CAD changes |
+| **What I learned** | Pivots need a way to clamp the bolt without clamping the parts. Plan the CAD properly | Simpler is better: fewer parts, fewer jams | — |
+| **Fix carried forward** | — | Structured top-down CAD. A **spacer sleeve** slightly longer than the parts on the pivot: the bolt clamps the sleeve, so the parts turn freely. It can be printed alone to test the fit | Kept the spacer sleeve. Fewer parts. A second servo in each leg removes the slider and rotation stage from the body |
+
+Each version's model and exports are kept in [`CAD/`](CAD) ([decision D14](docs/decisions.md)).
+
 ## Electronics
 
 ![Wiring schematic](docs/images/RobotDog_Schematic.png)
