@@ -4,7 +4,7 @@ A small 3D-printed quadruped robot with my own two-servo parallelogram legs, an 
 
 ![RobotDog full assembly (SOLIDWORKS)](docs/images/robot_iso.png)
 
-> **Status: in progress.** Leg design V3 done in CAD, electronics ordered, firmware not started yet.
+> **Status: in progress.** Leg design V3 done in CAD, first leg printed and assembled, electronics ordered, firmware not started yet.
 
 ## What it is
 
@@ -96,6 +96,7 @@ RobotDog_Electronics.xlsx  parts list and order tracker
 - [x] Study the upstream design
 - [x] Own 2-servo leg (CAD V3) and full-body assembly
 - [x] Electronics chosen, schematic drawn, parts ordered
+- [x] First V3 leg printed and assembled
 - [ ] Breadboard bring-up: one servo, then all 8, battery sense
 - [ ] Firmware: non-blocking gait engine + phone web page
 - [ ] Printed copper-tape circuit board
