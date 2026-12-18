@@ -123,8 +123,8 @@ Each entry: what was decided, the options, and why. Newest last.
 
 - **V1:** one lift servo per leg, simple four-bar from the reference. Tight pivot bolts locked the
   joints; servo travel not fully used; unstructured CAD.
-- **V2:** one lift servo, lift along a vertical axis. Structured CAD; added a spacer sleeve
+- **V2:** one lift servo, lift along a vertical axis. Structured CAD; added a printed bushing
   (`V3_leg_bushing`, was `Part1`) slightly longer than the parts on the pivot, so the bolt clamps
-  the sleeve and the parts turn freely. Too complex: jamming, hard assembly.
+  the bushing and the parts turn freely. Separate spacers sit between the moving parts. Too complex: jamming, hard assembly.
 - **Decision for V3:** a simpler mechanism with fewer parts, and two servos per leg so the body
   needs no slider or rotation stage.

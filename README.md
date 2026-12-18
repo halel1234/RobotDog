@@ -56,7 +56,7 @@ The SOLIDWORKS files open on their own after cloning: every referenced part is i
 | **Concept** | One servo per leg (lift only); the body moves the legs forward/back. Simple four-bar copied from the reference | One servo per leg (lift only), lifting along an axis vertical to the floor; the body still moves the legs | Two servos per leg, parallelogram linkage: the leg itself moves up/down **and** forward/back |
 | **What went wrong** | Tightening the pivot bolts locked the joints. The servo's full travel was not used. Unstructured CAD | Too complex for what it had to do: joints jammed and assembly was hard | Assembled first time with no CAD changes |
 | **What I learned** | Pivots need a way to clamp the bolt without clamping the parts. Plan the CAD properly | Simpler is better: fewer parts, fewer jams | — |
-| **Fix carried forward** | — | Structured top-down CAD. A **spacer sleeve** slightly longer than the parts on the pivot: the bolt clamps the sleeve, so the parts turn freely. It can be printed alone to test the fit | Kept the spacer sleeve. Fewer parts. A second servo in each leg removes the slider and rotation stage from the body |
+| **Fix carried forward** | — | Structured top-down CAD. A printed **bushing** on each pivot, slightly longer than the parts on it: the bolt clamps the bushing, so the parts turn freely (thin washers separate each moving part). It can be printed alone to test the fit | Kept the bushing. Fewer parts. A second servo in each leg removes the slider and rotation stage from the body |
 
 Each version's model and exports are kept in [`CAD/`](CAD) ([decision D14](docs/decisions.md)).
 
