@@ -110,3 +110,10 @@ Each entry: what was decided, the options, and why. Newest last.
   and every assembly repointed to them; STEP/STL exports for each version; repository made public.
 - **Why:** anyone who clones the repo can open every assembly, or view the models in the browser
   without SOLIDWORKS.
+
+## D14 — V3 leg is printed as designed
+**Date:** 2026-12-18
+
+- **Result:** the first V3 leg was printed and assembled with no changes to the CAD.
+- **Why it worked first time:** V3 applies what V1 and V2 showed about what works and what does not.
+- **Next:** print the other three legs from the same files (two use the mirrored assemblies).
