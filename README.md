@@ -58,6 +58,13 @@ The SOLIDWORKS files open on their own after cloning: every referenced part is i
 | **What I learned** | Pivots need a way to clamp the bolt without clamping the parts. Plan the CAD properly | Simpler is better: fewer parts, fewer jams | — |
 | **Fix carried forward** | — | Structured top-down CAD. A printed **bushing** on each pivot, slightly longer than the parts on it: the bolt clamps the bushing, so the parts turn freely (thin washers separate each moving part). It can be printed alone to test the fit | Kept the bushing. Fewer parts. A second servo in each leg removes the slider and rotation stage from the body |
 
+<p>
+<img src="docs/images/leg_v2_photo.png" alt="Printed V2 leg" width="260">
+<img src="docs/images/leg_v3_photo.png" alt="Printed V3 leg" width="260">
+</p>
+
+*Left: V2 (one servo, vertical lift). Right: V3 (two servos, parallelogram).*
+
 Each version's model and exports are kept in [`CAD/`](CAD) ([decision D14](docs/decisions.md)).
 
 ## Electronics
