@@ -1,0 +1,88 @@
+# RobotDog
+
+A small 3D-printed quadruped robot with my own two-servo parallelogram legs, an ESP32 and phone control.
+
+![RobotDog full assembly (SOLIDWORKS)](docs/images/robot_iso.png)
+
+> **Status: in progress.** Leg design V3 done in CAD, electronics ordered, firmware not started yet.
+
+## What it is
+
+RobotDog started from James Bruton's open-source
+[You Can Build Dog](https://github.com/XRobots/YouCanBuildDog) (MIT), which walks with
+6 servos: 4 leg lifts plus a slider and a rotation servo that move two body frames.
+I studied that design in depth ([notes](docs/REFERENCE_YouCanBuildDog.md)) and then took my own route:
+
+- **My own leg mechanism.** Each leg is a parallelogram linkage driven by two side-by-side MG90S servos,
+  so the foot can move in two directions. 4 legs × 2 = **8 servos**, and the slider/rotation stage is gone.
+- **ESP32 instead of an Arduino Uno**, so the robot can be driven from a phone over Wi-Fi.
+- **No buttons or LEDs on the robot**: all control comes from the phone.
+- **Everything is FDM-printed** (Bambu Lab X2D).
+
+![Side view of the legs](docs/images/robot_side.png)
+
+## Leg mechanism
+
+| Part | Role |
+|---|---|
+| Servo A + upper crank (yellow) | Drives the red triangle link through a short coupler |
+| Servo B + thigh (green) | Swings the thigh about the servo axis |
+| Red triangle + blue link | Close the parallelogram with the purple shin |
+| Purple shin | Keeps its orientation while the parallelogram moves; foot at the lower end |
+
+The two servos sit side by side in one printed bracket. Pivots are M3 bolts with washers.
+
+## Electronics
+
+![Wiring schematic](docs/images/RobotDog_Schematic.png)
+
+Full schematic: [PDF](docs/RobotDog_Schematic.pdf) (drawn by [`tools/schematic.py`](tools/schematic.py)).
+
+| Part | Qty | Why this one |
+|---|---|---|
+| MG90S metal-gear servo | 8 | Proven in the upstream build; metal gears survive falls |
+| ESP32 DevKit V1 (30-pin) | 1 | Wi-Fi + Bluetooth, 16 PWM channels |
+| LiPo 2S 7.4 V 1500 mAh 50C, XT60 | 1 | Light; ~6 A peak needed, the pack gives far more |
+| UBEC 7 A, 5 V | 1 | 8 stalled servos draw ~5.6 A; 3 A regulators are too small |
+| Toggle switch ≥ 6 A, XT60H pigtail | 1 each | Main power; the keyed connector prevents reverse polarity |
+| 4 × 10 kΩ resistors | 4 | Battery-voltage divider (Vbat/4) into GPIO34 |
+| B3 2S–3S balance charger | 1 | Charging |
+
+Full list with specs, prices and an order tracker: [`RobotDog_Electronics.xlsx`](RobotDog_Electronics.xlsx).
+
+## Key design decisions
+
+| Decision | Reason |
+|---|---|
+| 5 V servo rail instead of 6 V | ~20 % less torque, but the output stays steady down to an empty battery and the 7 A regulator fits the 8-servo peak |
+| Battery sense on GPIO34 (ADC1) | ADC2 stops working while Wi-Fi is on; Vbat/4 keeps the pin in the ADC's linear range (8.4 V → 2.1 V) |
+| Servo pins GPIO16–19, 21–23, 25 | Avoids the ESP32 boot-strapping pins (0, 2, 5, 12, 15) and pins that pulse at boot (1, 3, 14) |
+| Breadboard first, then my own board | Final board: a 3D-printed base with double-layer copper tape traces and soldered headers |
+
+Lessons from my earlier projects (an inverted pendulum and an ESP32 device) are turned into a
+bring-up checklist: [LESSONS_FROM_PAST_PROJECTS.md](docs/LESSONS_FROM_PAST_PROJECTS.md).
+
+## Repository layout
+
+```
+CAD/                       SOLIDWORKS models: V1 (first leg), V2, V3 (current)
+docs/                      schematic, design notes, upstream study, images
+tools/                     Python scripts: STEP analysis, schematic drawing
+reference/YouCanBuildDog/  upstream project (git submodule, MIT)
+RobotDog_Electronics.xlsx  parts list and order tracker
+```
+
+## Roadmap
+
+- [x] Study the upstream design
+- [x] Own 2-servo leg (CAD V3) and full-body assembly
+- [x] Electronics chosen, schematic drawn, parts ordered
+- [ ] Breadboard bring-up: one servo, then all 8, battery sense
+- [ ] Firmware: non-blocking gait engine + phone web page
+- [ ] Printed copper-tape circuit board
+- [ ] First walk (video)
+
+## Credits
+
+Based on [You Can Build Dog](https://github.com/XRobots/YouCanBuildDog) by James Bruton (XRobots),
+MIT licence. The leg mechanism, body, electronics and firmware here are my own work.

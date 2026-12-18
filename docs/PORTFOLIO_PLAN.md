@@ -24,7 +24,7 @@ built, which engineering decisions were made and why, and be able to open the fi
 ## Steps
 - [x] 1. Bring `CLAUDE.md` and the Excel up to date (8 servos, UBEC 7A 5 V, 1500 mAh XT60) — 2026-12-18.
 - [x] 2. Git repo + private GitHub repo github.com/halel1234/RobotDog (public once the README is ready) — 2026-12-18.
-- [ ] 3. Write `README.md` in English: photo/GIF on top, what it is, key decisions, BOM, schematic,
+- [x] 3. Write `README.md` in English: photo/GIF on top, what it is, key decisions, BOM, schematic,
        challenges, credit to James Bruton (MIT).
 - [ ] 4. Add `docs/decisions.md`: one entry per decision with its reason (e.g. 5 V vs 6 V).
 - [ ] 5. Export each CAD version to STEP + STL next to the SOLIDWORKS files.
