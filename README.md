@@ -32,6 +32,17 @@ I studied that design in depth ([notes](docs/REFERENCE_YouCanBuildDog.md)) and t
 
 The two servos sit side by side in one printed bracket. Pivots are M3 bolts with washers.
 
+**Open the CAD without SOLIDWORKS:** GitHub shows STL files in a 3D viewer in the browser.
+
+| Version | STL (view in browser) | STEP (any CAD) |
+|---|---|---|
+| V3 full robot | [V3_robot.stl](CAD/export/V3_robot.stl) | [V3_robot.step](CAD/export/V3_robot.step) |
+| V3 leg | [V3_leg.stl](CAD/export/V3_leg.stl) | [V3_leg.step](CAD/export/V3_leg.step) |
+| V2 | [V2_Assem1.stl](CAD/export/V2_Assem1.stl) | [V2_Assem1.step](CAD/export/V2_Assem1.step) |
+| V1 first leg | [V1_leg.stl](CAD/export/V1_leg.stl) | [V1_leg.step](CAD/export/V1_leg.step) |
+
+Exported with [`tools/export_cad.py`](tools/export_cad.py) through the SOLIDWORKS API.
+
 ## Electronics
 
 ![Wiring schematic](docs/images/RobotDog_Schematic.png)
@@ -67,9 +78,9 @@ bring-up checklist: [LESSONS_FROM_PAST_PROJECTS.md](docs/LESSONS_FROM_PAST_PROJE
 ## Repository layout
 
 ```
-CAD/                       SOLIDWORKS models: V1 (first leg), V2, V3 (current)
+CAD/                       SOLIDWORKS models: V1 (first leg), V2, V3 (current); export/ = STEP + STL
 docs/                      schematic, design notes, upstream study, images
-tools/                     Python scripts: STEP analysis, schematic drawing
+tools/                     Python scripts: CAD export, STEP analysis, schematic drawing
 reference/YouCanBuildDog/  upstream project (git submodule, MIT)
 RobotDog_Electronics.xlsx  parts list and order tracker
 ```

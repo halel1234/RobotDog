@@ -27,7 +27,7 @@ built, which engineering decisions were made and why, and be able to open the fi
 - [x] 3. Write `README.md` in English: photo/GIF on top, what it is, key decisions, BOM, schematic,
        challenges, credit to James Bruton (MIT).
 - [x] 4. Add `docs/decisions.md`: one entry per decision with its reason (e.g. 5 V vs 6 V).
-- [ ] 5. Export each CAD version to STEP + STL next to the SOLIDWORKS files.
+- [x] 5. Export each CAD version to STEP + STL next to the SOLIDWORKS files.
 - [ ] 6. Gather CAD V1 into `CAD/V1` with Pack and Go (SOLIDWORKS closed).
 
 ## Open questions (the user's)
