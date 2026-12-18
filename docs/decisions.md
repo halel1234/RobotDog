@@ -128,3 +128,13 @@ Each entry: what was decided, the options, and why. Newest last.
   the bushing and the parts turn freely. Separate spacers sit between the moving parts. Too complex: jamming, hard assembly.
 - **Decision for V3:** a simpler mechanism with fewer parts, and two servos per leg so the body
   needs no slider or rotation stage.
+
+## D16 — V3 leg: in-context references broken; PLA on all printed parts
+**Date:** 2026-12-18
+
+- **What happened:** renaming `ASSEMBLY leg` to `V3_leg` left the virtual parts tied to the old
+  assembly name. References showed `->?` and new ones were refused ("conflicting contexts").
+- **Decision:** break all external references in `V3_leg` only. Geometry is unchanged; sketches
+  that used in-context relations can be re-defined with plain dimensions.
+- **Also:** material PLA (1.24 g/cm³) added to SOLIDWORKS `Custom Materials` and set on every
+  printed V3 part. CAD mass: printed parts ≈ 145 g at 100 % infill; one leg ≈ 38 g.

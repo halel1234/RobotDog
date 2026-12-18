@@ -59,6 +59,9 @@ At the end of each session, write **"סגור יום"**. Claude then:
 - Rename **only inside SOLIDWORKS** (Rename in the FeatureManager tree, or Pack and Go),
   never in File Explorer, or the assembly links break.
 - A new version gets a new folder (`CAD/V4/`); old versions are never deleted.
+- **Renaming an assembly breaks in-context references** in its virtual parts (they remember the
+  assembly name). Name assemblies correctly when they are created, or break/lock references first.
+- Every printed part gets material **PLA** (in `Custom Materials`), so mass properties are real.
 
 ## 6. Tests before building
 
