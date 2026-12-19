@@ -39,7 +39,7 @@ RobotDog/
 ├── CLAUDE.md                     this file
 ├── RobotDog_Electronics.xlsx     BOM + order screen
 ├── CAD/                          SOLIDWORKS models V1, V2, V3 (current); library/ = servo + insert
-│                                 models (all references point inside the repo); export/ = STEP + STL
+│                                 models (all references point inside the repo); export/V1..V3 = STEP + STL, V3/print = 3MF
 ├── docs/                         plan, lessons, reference study, schematic PDF, images/
 ├── reference/YouCanBuildDog/     upstream repo (read-only)
 └── tools/                        STEP analysis scripts + schematic.py

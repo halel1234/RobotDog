@@ -40,13 +40,13 @@ The two servos sit side by side in one printed bracket. Pivots are M3 bolts with
 
 | Version | STL (view in browser) | STEP (any CAD) |
 |---|---|---|
-| V3 full robot | [V3_robot.stl](CAD/export/V3_robot.stl) | [V3_robot.step](CAD/export/V3_robot.step) |
-| V3 leg | [V3_leg.stl](CAD/export/V3_leg.stl) | [V3_leg.step](CAD/export/V3_leg.step) |
-| V3 leg, mirrored | [MirrorV3_leg.stl](CAD/export/MirrorV3_leg.stl) | [MirrorV3_leg.step](CAD/export/MirrorV3_leg.step) |
-| V2 | [V2_Assem1.stl](CAD/export/V2_Assem1.stl) | [V2_Assem1.step](CAD/export/V2_Assem1.step) |
-| V1 first leg | [V1_leg.stl](CAD/export/V1_leg.stl) | [V1_leg.step](CAD/export/V1_leg.step) |
+| V3 full robot | [V3_robot.stl](CAD/export/V3/V3_robot.stl) | [V3_robot.step](CAD/export/V3/V3_robot.step) |
+| V3 leg | [V3_leg.stl](CAD/export/V3/V3_leg.stl) | [V3_leg.step](CAD/export/V3/V3_leg.step) |
+| V3 leg, mirrored | [MirrorV3_leg.stl](CAD/export/V3/MirrorV3_leg.stl) | [MirrorV3_leg.step](CAD/export/V3/MirrorV3_leg.step) |
+| V2 | [V2_Assem1.stl](CAD/export/V2/V2_Assem1.stl) | [V2_Assem1.step](CAD/export/V2/V2_Assem1.step) |
+| V1 first leg | [V1_leg.stl](CAD/export/V1/V1_leg.stl) | [V1_leg.step](CAD/export/V1/V1_leg.step) |
 
-Print files (printed parts only, no servos or screws): [V3_leg.3mf](CAD/export/V3_leg.3mf), [MirrorV3_leg.3mf](CAD/export/MirrorV3_leg.3mf).
+Print files (printed parts only, no servos or screws): [V3_leg.3mf](CAD/export/V3/print/V3_leg.3mf), [MirrorV3_leg.3mf](CAD/export/V3/print/MirrorV3_leg.3mf).
 
 Exported with [`tools/export_cad.py`](tools/export_cad.py) through the SOLIDWORKS API.
 The SOLIDWORKS files open on their own after cloning: every referenced part is inside `CAD/`
@@ -107,7 +107,7 @@ bring-up checklist: [LESSONS_FROM_PAST_PROJECTS.md](docs/LESSONS_FROM_PAST_PROJE
 ```
 CAD/                       SOLIDWORKS models: V1 (first leg), V2, V3 (current)
   library/                 shared purchased-part models (MG90S servo, insert)
-  export/                  STEP + STL of every version
+  export/V1, V2, V3/       STEP + STL per version; V3/print/ = 3MF print files
 docs/                      schematic, design notes, upstream study, images
 tools/                     Python scripts: CAD export, STEP analysis, schematic drawing
 reference/YouCanBuildDog/  upstream project (git submodule, MIT)

@@ -1,10 +1,12 @@
 """Export each CAD version's assemblies to STEP and STL through the running SOLIDWORKS (COM API).
 
 Usage: python tools/export_cad.py [NAME ...]   (SOLIDWORKS must be open; no names = all jobs)
-Output: CAD/export/<name>.step, .stl (one STL per assembly, binary, mm) and .3mf (for the slicer).
+Output: CAD/export/<version>/<name>.step and .stl (one STL per assembly, binary, mm),
+        and CAD/export/<version>/print/<name>.3mf (printed parts only, for the slicer).
 Docs that were already open stay open; docs this script opens are closed again.
 """
 from pathlib import Path
+import re
 import sys
 import win32com.client as win32
 
@@ -81,15 +83,19 @@ def main() -> int:
                 print(f"FAIL {name}: could not open"); failed += 1; continue
             doc.ForceRebuild3(False)
             for ext in ("step", "stl", "3mf"):
-                target = OUT / f"{name}.{ext}"
+                folder = OUT / re.search(r"V\d+", name).group(0)  # V1 / V2 / V3 ...
+                if ext == "3mf":
+                    folder = folder / "print"
+                folder.mkdir(parents=True, exist_ok=True)
+                target = folder / f"{name}.{ext}"
                 hidden = hide_purchased(doc) if ext == "3mf" else []  # 3MF = printed parts only
                 try:
                     ok = doc.SaveAs3(str(target), 0, SAVE_SILENT_COPY) == 0 and target.exists()
                 except Exception as e:  # SOLIDWORKS can throw on a single export
                     print(f"     {e}")
                     ok = False
-                if not ok and ext == "stl" and (OUT / f"{name}.step").exists():
-                    ok = step_to_stl(OUT / f"{name}.step", target)
+                if not ok and ext == "stl" and (folder / f"{name}.step").exists():
+                    ok = step_to_stl(folder / f"{name}.step", target)
                     print(f"{'OK  ' if ok else 'FAIL'} {target.relative_to(ROOT)} (from STEP)")
                 for comp in hidden:
                     comp.Visible = 1
