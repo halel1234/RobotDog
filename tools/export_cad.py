@@ -42,12 +42,13 @@ def step_to_stl(step: Path, stl: Path) -> bool:
 
 
 def hide_purchased(doc) -> list:
-    """Hide servos (CAD/library) and Toolbox screws/nuts; return the components hidden."""
+    """Hide bought parts: servos (CAD/library), Toolbox screws/nuts, spacers (*washer*)."""
     hidden = []
     for comp in doc.GetComponents(False) or ():
         path = comp.GetPathName  # late binding exposes this as a property
         path = (path() if callable(path) else path or "").lower()
-        if ("\\cad\\library\\" in path or "solidworks data" in path) and comp.Visible:
+        bought = "\\cad\\library\\" in path or "solidworks data" in path or "washer" in path
+        if bought and comp.Visible:
             comp.Visible = 0
             hidden.append(comp)
     return hidden
