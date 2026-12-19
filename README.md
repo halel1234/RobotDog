@@ -116,7 +116,7 @@ RobotDog_Electronics.xlsx  parts list and order tracker
 
 ## Roadmap
 
-**Next step:** print the other three legs (one standard, two from `MirrorV3_leg`); when the electronics arrive, breadboard bring-up: one servo on GPIO16, then all 8, then battery sense on GPIO34.
+**Next step:** print the other three legs from `CAD/export/V3/print/` (one `V3_leg`, two `MirrorV3_leg`); when the electronics arrive, breadboard bring-up: one servo on GPIO16, then all 8, then battery sense on GPIO34.
 
 - [x] Study the upstream design
 - [x] Own 2-servo leg (CAD V3) and full-body assembly

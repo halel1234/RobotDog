@@ -147,3 +147,12 @@ Each entry: what was decided, the options, and why. Newest last.
   The mirrored leg stays linked to `V3_leg`. The body is the fixed component of `V3_robot`.
 - **Why:** one file per leg design means a change is made once; a fixed body gives the assembly a
   stable origin while the legs stay free to move with their references.
+
+## D18 — Print files and export layout
+**Date:** 2026-12-19
+
+- **Decision:** `tools/export_cad.py` also writes a 3MF per leg with printed parts only (servos,
+  Toolbox screws/nuts and the bought spacers are hidden). Exports live in one folder per version,
+  `CAD/export/V1..V3`, with print files in `CAD/export/V3/print/`.
+- **Why:** the 3MF goes straight to the slicer without deleting hardware by hand, and each version's
+  files stay together.
