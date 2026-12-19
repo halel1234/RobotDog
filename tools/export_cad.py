@@ -1,7 +1,7 @@
 """Export each CAD version's assemblies to STEP and STL through the running SOLIDWORKS (COM API).
 
 Usage: python tools/export_cad.py [NAME ...]   (SOLIDWORKS must be open; no names = all jobs)
-Output: CAD/export/<name>.step and <name>.stl (one STL per assembly, binary, mm).
+Output: CAD/export/<name>.step, .stl (one STL per assembly, binary, mm) and .3mf (for the slicer).
 Docs that were already open stay open; docs this script opens are closed again.
 """
 from pathlib import Path
@@ -17,6 +17,7 @@ JOBS = {  # output name -> source assembly
     "V2_Assem2": ROOT / "CAD/V2/Assem2.SLDASM",
     "V3_leg": ROOT / "CAD/V3/V3_leg.SLDASM",
     "V3_robot": ROOT / "CAD/V3/V3_robot.SLDASM",
+    "MirrorV3_leg": ROOT / "CAD/V3/MirrorV3_leg.SLDASM",
 }
 
 SW_DOC_ASSEMBLY = 2
@@ -38,6 +39,18 @@ def step_to_stl(step: Path, stl: Path) -> bool:
     writer = StlAPI_Writer()
     writer.ASCIIMode = False
     return bool(writer.Write(shape, str(stl)))
+
+
+def hide_purchased(doc) -> list:
+    """Hide servos (CAD/library) and Toolbox screws/nuts; return the components hidden."""
+    hidden = []
+    for comp in doc.GetComponents(False) or ():
+        path = comp.GetPathName  # late binding exposes this as a property
+        path = (path() if callable(path) else path or "").lower()
+        if ("\\cad\\library\\" in path or "solidworks data" in path) and comp.Visible:
+            comp.Visible = 0
+            hidden.append(comp)
+    return hidden
 
 
 def main() -> int:
@@ -66,8 +79,9 @@ def main() -> int:
             if doc is None:
                 print(f"FAIL {name}: could not open"); failed += 1; continue
             doc.ForceRebuild3(False)
-            for ext in ("step", "stl"):
+            for ext in ("step", "stl", "3mf"):
                 target = OUT / f"{name}.{ext}"
+                hidden = hide_purchased(doc) if ext == "3mf" else []  # 3MF = printed parts only
                 try:
                     ok = doc.SaveAs3(str(target), 0, SAVE_SILENT_COPY) == 0 and target.exists()
                 except Exception as e:  # SOLIDWORKS can throw on a single export
@@ -76,6 +90,8 @@ def main() -> int:
                 if not ok and ext == "stl" and (OUT / f"{name}.step").exists():
                     ok = step_to_stl(OUT / f"{name}.step", target)
                     print(f"{'OK  ' if ok else 'FAIL'} {target.relative_to(ROOT)} (from STEP)")
+                for comp in hidden:
+                    comp.Visible = 1
                 print(f"{'OK  ' if ok else 'FAIL'} {target.relative_to(ROOT)}")
                 failed += not ok
             if not was_open:

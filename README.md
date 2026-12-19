@@ -42,8 +42,11 @@ The two servos sit side by side in one printed bracket. Pivots are M3 bolts with
 |---|---|---|
 | V3 full robot | [V3_robot.stl](CAD/export/V3_robot.stl) | [V3_robot.step](CAD/export/V3_robot.step) |
 | V3 leg | [V3_leg.stl](CAD/export/V3_leg.stl) | [V3_leg.step](CAD/export/V3_leg.step) |
+| V3 leg, mirrored | [MirrorV3_leg.stl](CAD/export/MirrorV3_leg.stl) | [MirrorV3_leg.step](CAD/export/MirrorV3_leg.step) |
 | V2 | [V2_Assem1.stl](CAD/export/V2_Assem1.stl) | [V2_Assem1.step](CAD/export/V2_Assem1.step) |
 | V1 first leg | [V1_leg.stl](CAD/export/V1_leg.stl) | [V1_leg.step](CAD/export/V1_leg.step) |
+
+Print files (printed parts only, no servos or screws): [V3_leg.3mf](CAD/export/V3_leg.3mf), [MirrorV3_leg.3mf](CAD/export/MirrorV3_leg.3mf).
 
 Exported with [`tools/export_cad.py`](tools/export_cad.py) through the SOLIDWORKS API.
 The SOLIDWORKS files open on their own after cloning: every referenced part is inside `CAD/`
